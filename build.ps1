@@ -26,6 +26,7 @@ $distDir = Join-Path $root 'dist'
 New-Item -ItemType Directory -Force -Path $distDir | Out-Null
 
 $srcFile = Join-Path $root 'src\PixelPunchPet.cs'
+$cinemaFile = Join-Path $root 'src\Cinema.cs'
 $assetsDir = Join-Path $root 'assets'
 $icoPath = Join-Path $assetsDir 'app.ico'
 $outExe = Join-Path $distDir $OutName
@@ -38,6 +39,7 @@ Get-ChildItem $assetsDir -Filter '*.png' | ForEach-Object {
 $argsList = @(
     '/nologo',
     '/optimize+',
+    '/codepage:65001',
     '/target:winexe',
     '/platform:x64',
     "/win32icon:$icoPath",
@@ -48,7 +50,7 @@ $argsList = @(
     "/r:$net\System.Xaml.dll",
     "/r:$net\System.dll",
     "/r:$net\System.Core.dll"
-) + $resArgs + @($srcFile)
+) + $resArgs + @($srcFile, $cinemaFile)
 
 Write-Host "Building $outExe with $($resArgs.Count) embedded PNG assets..." -ForegroundColor Cyan
 & $csc @argsList
